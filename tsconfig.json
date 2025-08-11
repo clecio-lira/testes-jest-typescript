@@ -1,9 +1,10 @@
 {
   "compilerOptions": {
-    "target": "es6",
     "module": "commonjs",
+    "target": "ES2019",
     "outDir": "./dist",
+    "esModuleInterop": true,
     "strict": true,
-    "esModuleInterop": true
+    "skipLibCheck": true
   }
 }

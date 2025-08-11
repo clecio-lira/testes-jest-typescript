@@ -1,6 +1,3 @@
-// ### Dependency Inversion Principle (DIP):
-//     Dependa de abstrações, não de implementações concretas. Isso significa que classes de nível superior não devem depender de classes de nível inferior. Ambos devem depender de abstrações.
-
 import { IndividualCustomer } from "./classes/customer";
 import { Message } from "./services/message";
 import { Order } from "./classes/order";
