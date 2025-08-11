@@ -14,7 +14,7 @@ export class ShoppingCart implements ShoppingCartProtocol {
     this._items.splice(index, 1);
   }
 
-  items(): Readonly<CartItem[]> {
+  get items(): Readonly<CartItem[]> {
     return this._items;
   }
 
