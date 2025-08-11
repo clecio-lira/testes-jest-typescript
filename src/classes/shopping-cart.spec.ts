@@ -49,10 +49,24 @@ describe("Shopping Cart", () => {
     expect(sut.items.length).toBe(1);
   });
 
-  it("should test total and total with discount", () => {
+  it("should test total and totalWithDiscount", () => {
     const { sut } = createSutWithProducts();
     expect(sut.total()).toBe(22);
     expect(sut.totalWithDiscount()).toBe(22);
+  });
+
+  it("should call discount.calculate() once when totalWithDiscount is called", () => {
+    const { sut, discountMock } = createSutWithProducts();
+    const discountMockSpy = jest.spyOn(discountMock, "calculate");
+    sut.totalWithDiscount();
+    expect(discountMockSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("should call discount.calculate() with total price when totalWithDiscount is called", () => {
+    const { sut, discountMock } = createSutWithProducts();
+    const discountMockSpy = jest.spyOn(discountMock, "calculate");
+    sut.totalWithDiscount();
+    expect(discountMockSpy).toHaveBeenCalledWith(sut.total());
   });
 
   it("should add products and clear cart", () => {
