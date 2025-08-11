@@ -1,0 +1,15 @@
+import { Product } from "./products";
+
+const createSut = (name: string, price: number) => {
+  return new Product(name, price);
+};
+
+describe("Message", () => {
+  afterEach(() => jest.clearAllMocks());
+
+  it("should return undefined", () => {
+    const sut = createSut("camisa", 49.9);
+    expect(sut).toHaveProperty("name", "camisa");
+    expect(sut.price).toBeCloseTo(49.9);
+  });
+});
