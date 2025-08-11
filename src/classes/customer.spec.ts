@@ -40,8 +40,8 @@ describe("Enterprise Customer", () => {
   });
 
   it("should have methods to get name and idn", () => {
-    const sut = createIndividualCustomer("teste", "teste", "12345678900");
-    expect(sut.getName()).toBe("teste teste");
+    const sut = createEnterpriseCustomer("teste", "12345678900");
+    expect(sut.getName()).toBe("teste");
     expect(sut.getIDN()).toBe("12345678900");
   });
 });
